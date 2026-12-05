@@ -8,10 +8,10 @@
             "type": "lldb",
             "request": "launch",
             "name": "Launch BookDB",
-            "program": "${workspaceFolder}/build/BookDB",
+            "program": "${workspaceFolder}/build/debug/BookDB",
             "args": [
             ],
-            "cwd": "${workspaceFolder}/build",
+            "cwd": "${workspaceFolder}/build/debug",
             "preLaunchTask": "GCC: Build Debug",
             "initCommands": ["settings set target.disable-aslr false"]
         },
@@ -19,10 +19,10 @@
             "type": "lldb",
             "request": "launch",
             "name": "Launch Debug unit_tests",
-            "program": "${workspaceFolder}/build/unit_tests",
+            "program": "${workspaceFolder}/build/debug/unit_tests",
             "args": [
             ],
-            "cwd": "${workspaceFolder}/build",
+            "cwd": "${workspaceFolder}/build/debug",
             "preLaunchTask": "GCC: Build Debug",
             "initCommands": ["settings set target.disable-aslr false"]
         }

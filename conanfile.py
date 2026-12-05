@@ -14,7 +14,8 @@ class BookDBConan(ConanFile):
         self.tool_requires("cmake/3.30.0")
     
     def layout(self):
-        basic_layout(self, src_folder=".", build_folder="build")
+        build_type = str(self.settings.build_type).lower()
+        basic_layout(self, src_folder=".", build_folder=f"build/{build_type}")
     
     def generate(self):
         deps = CMakeDeps(self)

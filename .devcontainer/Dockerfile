@@ -5,7 +5,7 @@ RUN apt clean
 RUN apt update
 
 # Install common tools
-RUN apt install -y python3-minimal python3-pip pipx git less vim sudo cmake make g++-15 clang-format clangd-20
+RUN apt install -y python3-minimal python3-pip pipx git less vim sudo cmake make g++-15 clang-format clangd-20 clang-tidy-20
 
 # Cleanup
 RUN apt autoremove -y \
@@ -54,6 +54,8 @@ RUN set -e; \
 USER $USERNAME
 
 RUN git config --global core.editor code
+
+RUN mkdir -p /home/$USERNAME/.conan2
 
 # Install conan through pipx
 RUN pipx install conan

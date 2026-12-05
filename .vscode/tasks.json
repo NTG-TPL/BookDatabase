@@ -4,34 +4,52 @@
         {
             "label": "GCC: Build Debug",
             "type": "shell",
-            "command": [
-                "mkdir ${workspaceFolder}/build ; ",
-                "cd ${workspaceFolder}/build &&",
-                "conan build -b missing -s build_type=Debug .."
-            ],
+            "command": "conan build . -b missing -s build_type=Debug",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "presentation": {
                 "clear": true
             },
-            "hide": false,
             "group": {
-                "kind": "build"
-            }
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
         },
         {
             "label": "GCC: Build Release",
             "type": "shell",
-            "command": [
-                "mkdir ${workspaceFolder}/build ; ",
-                "cd ${workspaceFolder}/build &&",
-                "conan build -b missing -s build_type=Release .."
-            ],
+            "command": "conan build . -b missing -s build_type=Release",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "presentation": {
                 "clear": true
             },
-            "hide": false,
-            "group": {
-                "kind": "build"
-            }
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test: CTest",
+            "type": "shell",
+            "command": "ctest --test-dir build/debug --output-on-failure",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "GCC: Build Debug",
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Lint: clang-format + clang-tidy",
+            "type": "shell",
+            "command": "clang-format --dry-run --Werror include/*.hpp src/*.cpp tests/*.cpp && clang-tidy-20 -p build/debug --quiet src/*.cpp tests/*.cpp",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "GCC: Build Debug",
+            "problemMatcher": "$gcc"
         }
     ]
 }
