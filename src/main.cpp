@@ -1,28 +1,13 @@
 #include <algorithm>
+#include <print>
 
 #include "book_database.hpp"
 #include "comparators.hpp"
-#include "filters.hpp"
-#include "statsistics.hpp"
 
 using namespace bookdb;
 
 int main() {
-    //
-    // Ниже приведён пример работы `BookDatabase`.
-    //
-    //     - Обратите внимание, что в этой функции реализованы основные возможности, охватывающие как обязательные, так
-    //     и опциональные требования,
-    //       которые не обязательны к реализации для сдачи работы.
-    //     - Не забудьте перед созданием коммита вызвать 'run_clang_format.sh' для форматирования кода
-    //
-
-    // Create a book database
-    BookDatabase<std::vector<Book>> db;
-
-    /*
-
-    Код закомментирован, чтобы не приводить к ошибке компиляции
+    BookDatabase<> db;
 
     // Add some books
     db.EmplaceBack("1984", "George Orwell", 1949, Genre::SciFi, 4., 190);
@@ -38,12 +23,17 @@ int main() {
     std::print("Books: {}\n\n", db);
 
     // Sorts
-    std::sort(db.begin(), db.end(), comp::LessByAuthor{});
+    std::ranges::sort(db, {}, &Book::author);
     std::print("Books sorted by author: {}\n\n==================\n", db);
 
-    std::sort(db.begin(), db.end(), comp::LessByPopularity{});
+    std::ranges::sort(db, {}, &Book::read_count);
     std::print("Books sorted by popularity: {}\n\n==================\n", db);
 
+    if (db.GetAuthors().contains(std::string_view{"George Orwell"})) {
+        std::print("Found George Orwell in the author index.\n");
+    }
+
+    /*
     // Author histogram
     auto histogram = buildAuthorHistogramFlat(db);
     std::print("Author histogram: {}", histogram);
@@ -64,12 +54,5 @@ int main() {
     auto topBooks = getTopNBy(db, 3, comp::LessByRating{});
     std::print("\n\nTop 3 books by rating:\n");
     std::for_each(topBooks.cbegin(), topBooks.cend(), [](const auto &v) { std::print("{}\n", v.get()); });
-
-    auto orwellBookIt = std::find_if(db.begin(), db.end(), [](const auto &v) { return v.author == "George Orwell"; });
-    if (orwellBookIt != db.end()) {
-        std::print("\n\nTransparent lookup by authors. Found Orwell's book: {}\n", *orwellBookIt);
-    }
     */
-
-    return 0;
 }

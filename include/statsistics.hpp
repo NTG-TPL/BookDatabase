@@ -12,7 +12,7 @@
 
 namespace bookdb {
 
-template <BookContainerLike T, typename Comparator = TransparentStringLess>
+template <BookContainerLike T, typename Comparator = lookup::StringLess>
 auto buildAuthorHistogramFlat(const BookDatabase<T> &cont, Comparator comp = {}) {}
 
 }  // namespace bookdb
