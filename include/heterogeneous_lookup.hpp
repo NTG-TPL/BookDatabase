@@ -1,14 +1,27 @@
 #pragma once
 
-#include <string>
+#include <cstddef>
+#include <functional>
 #include <string_view>
 
-namespace bookdb {
+namespace bookdb::lookup {
 
-struct TransparentStringLess {};
+struct StringLess {
+    using is_transparent = void;
 
-struct TransparentStringEqual {};
+    constexpr bool operator()(std::string_view lhs, std::string_view rhs) const noexcept { return lhs < rhs; }
+};
 
-struct TransparentStringHash {};
+struct StringEqual {
+    using is_transparent = void;
 
-}  // namespace bookdb
+    constexpr bool operator()(std::string_view lhs, std::string_view rhs) const noexcept { return lhs == rhs; }
+};
+
+struct StringHash {
+    using is_transparent = void;
+
+    std::size_t operator()(std::string_view value) const noexcept { return std::hash<std::string_view>{}(value); }
+};
+
+}  // namespace bookdb::lookup
