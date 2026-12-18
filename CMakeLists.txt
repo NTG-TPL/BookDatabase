@@ -41,3 +41,11 @@ target_include_directories(unit_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/includ
 # Включаем тестирование
 enable_testing()
 add_test(NAME Tests COMMAND unit_tests)
+
+option(BOOKDB_BUILD_BENCHMARKS "Build Google Benchmark targets" OFF)
+if(BOOKDB_BUILD_BENCHMARKS)
+    find_package(benchmark CONFIG REQUIRED)
+    add_executable(bookdb_histogram_benchmark benchmarks/histogram_benchmark.cpp)
+    target_include_directories(bookdb_histogram_benchmark PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+    target_link_libraries(bookdb_histogram_benchmark PRIVATE benchmark::benchmark)
+endif()

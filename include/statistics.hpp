@@ -11,6 +11,7 @@
 #include <ranges>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -18,6 +19,17 @@
 #include "heterogeneous_lookup.hpp"
 
 namespace bookdb {
+
+template <BookContainerLike T>
+auto buildAuthorHistogram(const BookDatabase<T> &cont) {
+    std::unordered_map<std::string, std::size_t, lookup::StringHash, lookup::StringEqual> histogram;
+    const auto &authors = cont.GetAuthors();
+    histogram.reserve(authors.size());
+    std::ranges::for_each(authors, [&histogram](const std::string &name) { histogram.try_emplace(name, 0); });
+    std::ranges::for_each(
+        cont, [&histogram](std::string_view author) { ++histogram.find(author)->second; }, &Book::author);
+    return histogram;
+}
 
 template <BookContainerLike T, typename Comparator = lookup::StringLess>
 auto buildAuthorHistogramFlat(const BookDatabase<T> &cont, Comparator comp = {}) {

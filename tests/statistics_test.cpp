@@ -22,6 +22,7 @@ static_assert(GenreIs(Genre::Fiction)(Book{"Title", "A", 2000, Genre::Fiction, 4
 TEST(BookStatistics, AcceptsAnEmptyDatabase) {
     BookDatabase<> db;
 
+    EXPECT_TRUE(buildAuthorHistogram(db).empty());
     EXPECT_TRUE(buildAuthorHistogramFlat(db).empty());
     EXPECT_TRUE(calculateGenreRatings(db.begin(), db.end()).empty());
     EXPECT_DOUBLE_EQ(calculateAverageRating(db), 0.0);
@@ -36,12 +37,18 @@ TEST(BookStatistics, CountsAuthorsWithOwningKeysAndCustomOrdering) {
                       {"Third", "A", 2002, Genre::Fiction, 4, 3}};
 
     const auto histogram = buildAuthorHistogramFlat(db);
+    const auto unordered = buildAuthorHistogram(db);
     const auto descending = buildAuthorHistogramFlat(db, std::greater<std::string>{});
     db.Clear();
 
     ASSERT_EQ(histogram.size(), 2);
     EXPECT_EQ(histogram.at("A"), 2);
     EXPECT_EQ(histogram.at("Z"), 1);
+    ASSERT_EQ(unordered.size(), histogram.size());
+    EXPECT_TRUE(std::ranges::all_of(histogram, [&unordered](const auto &entry) {
+        const auto found = unordered.find(std::string_view{entry.first});
+        return found != unordered.end() && found->second == entry.second;
+    }));
     EXPECT_EQ(descending.begin()->first, "Z");
     EXPECT_EQ(descending.at("A"), 2);
 }
