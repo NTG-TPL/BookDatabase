@@ -1,8 +1,10 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <concepts>
 #include <deque>
 #include <format>
+#include <iterator>
 #include <ranges>
 #include <set>
 #include <stdexcept>
@@ -51,7 +53,11 @@ static_assert(BookIterator<BookDatabase<>::const_iterator>);
 static_assert(BookSentinel<BookDatabase<>::const_iterator, BookDatabase<>::const_iterator>);
 static_assert(BookPredicate<decltype([](const Book &book) { return book.rating > 3; })>);
 static_assert(BookComparator<comp::LessByRating>);
+static_assert(std::same_as<BookDatabase<>::value_type, Book>);
+static_assert(std::same_as<BookDatabase<>::reference, Book &>);
+static_assert(std::same_as<BookDatabase<>::const_reference, const Book &>);
 static_assert(std::ranges::contiguous_range<BookDatabase<>>);
+static_assert(std::contiguous_iterator<BookDatabase<>::const_iterator>);
 static_assert(!HasRvalueAccess<BookDatabase<>>);
 
 TEST(BookModel, ParsesUnknownGenreAndFormatsFields) {

@@ -3,6 +3,8 @@
 
 #include "book_database.hpp"
 #include "comparators.hpp"
+#include "filters.hpp"
+#include "statistics.hpp"
 
 using namespace bookdb;
 
@@ -33,26 +35,31 @@ int main() {
         std::print("Found George Orwell in the author index.\n");
     }
 
-    /*
     // Author histogram
     auto histogram = buildAuthorHistogramFlat(db);
-    std::print("Author histogram: {}", histogram);
+    std::print("\nAuthor histogram:\n");
+    std::ranges::for_each(histogram, [](const auto &entry) { std::print("- {}: {}\n", entry.first, entry.second); });
 
     // Ratings
-    auto genreRatings = calculateGenreRatings(db.begin(), db.end());
-    std::print("\n\nAverage ratings by genres: {}\n", genreRatings);
+    auto genre_ratings = calculateGenreRatings(db.begin(), db.end());
+    std::print("\nAverage ratings by genres:\n");
+    std::ranges::for_each(genre_ratings,
+                          [](const auto &entry) { std::print("- {}: {:.2f}\n", entry.first, entry.second); });
 
-    auto avrRating = calculateAverageRating(db);
-    std::print("Average books rating in library: {}\n", avrRating);
+    auto average_rating = calculateAverageRating(db);
+    std::print("Average books rating in library: {}\n", average_rating);
 
     // Filters
     auto filtered = filterBooks(db.begin(), db.end(), all_of(YearBetween(1900, 1999), RatingAbove(4.5)));
     std::print("\n\nBooks from the 20th century with rating ≥ 4.5:\n");
-    std::for_each(filtered.cbegin(), filtered.cend(), [](const auto &v) { std::print("{}\n", v.get()); });
+    std::ranges::for_each(filtered, [](const Book &book) { std::print("{}\n", book); });
+
+    const auto sample = sampleRandomBooks(db, 2);
+    std::print("\nRandom sample:\n");
+    std::ranges::for_each(sample, [](const Book &book) { std::print("{}\n", book); });
 
     // Top 3 books
-    auto topBooks = getTopNBy(db, 3, comp::LessByRating{});
+    auto top_books = getTopNBy(db, 3, comp::LessByRating{});
     std::print("\n\nTop 3 books by rating:\n");
-    std::for_each(topBooks.cbegin(), topBooks.cend(), [](const auto &v) { std::print("{}\n", v.get()); });
-    */
+    std::ranges::for_each(top_books, [](const Book &book) { std::print("{}\n", book); });
 }
